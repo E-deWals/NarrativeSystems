@@ -30,11 +30,13 @@ public class MixingGame : MonoBehaviour
         float distance = (currentMousePosition - centerPoint).magnitude;
         if (angle + angle2 > angleToUse && distance <= maxDistance)
         {
+            //publish event
             timeline.Play();
             cooldown = Time.time + stopAnimationAfter;
         }
         else if (Time.time > cooldown)
         {
+            //pyblish off event 
             timeline.Pause();
         }
         previousMousePosition = currentMousePosition;
