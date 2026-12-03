@@ -1,5 +1,6 @@
 using System;
 using UnityEngine;
+using UnityEngine.Playables;
 using UnityEngine.UI;
 
 public class QuickTimeEvent : MonoBehaviour
@@ -22,7 +23,10 @@ public class QuickTimeEvent : MonoBehaviour
     [SerializeField] private Image fillImage;
 
     [Header("Inputs")]
+    //[SerializeField] private PlayableDirector winTimeLine;
+    //[SerializeField] private PlayableDirector loseTimeLine;
     [SerializeField] private InputHandler inputHandler;
+
 
     private float QTEValue;
     public event Action onQTEWin;
@@ -44,6 +48,7 @@ public class QuickTimeEvent : MonoBehaviour
         {
             Debug.Log("You won");
             onQTEWin?.Invoke();
+            //winTimeLine.Play();
             UI.SetActive(false);
             gameObject.SetActive(false);
         }
@@ -51,6 +56,7 @@ public class QuickTimeEvent : MonoBehaviour
         {
             Debug.Log("you lose");
             onQTELose?.Invoke();
+            //loseTimeLine.Play();
             UI.SetActive(false);
             gameObject.SetActive(false);
         }

@@ -1,8 +1,5 @@
 using System;
-using System.Collections;
-using TMPro;
 using Unity.Cinemachine;
-using Unity.Multiplayer.Center.Common.Analytics;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
