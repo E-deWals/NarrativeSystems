@@ -1,34 +1,72 @@
-using System.Collections;
+using System;
 using UnityEngine;
+using UnityEngine.UI;
 
 public class QuickTimeEvent : MonoBehaviour
 {
-    [SerializeField] private float valueToGoDown = 5;
-    [SerializeField] private float timeToGoDown = 0.5f;
-    [SerializeField] private float valueToGoUp = 10;
-    [SerializeField] private float QTEValue;
+    [Header("values")]
+    [Tooltip("Rate the value drops by per second")]
+    [SerializeField] private float valueDropRate = 5;
+
+    [Tooltip("Amount that gets added to value per click")]
+    [SerializeField] private float valueToGoAdd = 10;
+
+    [Tooltip("Adds value in the beginning so you dont immidiately lose when the game starts")]
+    [SerializeField] private float startValue = 10;
+
+    [SerializeField] private float valueToHit = 100;
+
+
+    [Header("visualisation")]
+    [SerializeField] private GameObject UI;
+    [SerializeField] private Image fillImage;
+
+    [Header("Inputs")]
+    [SerializeField] private InputHandler inputHandler;
+
+    private float QTEValue;
+    public event Action onQTEWin;
+    public event Action onQTELose;
 
     public void AddToQTEValue()
     {
-        QTEValue += valueToGoUp;
+        QTEValue += valueToGoAdd;
     }
 
     private void Update()
     {
-        float currentTimeToHit = Time.time + timeToGoDown;
+        QTEValue -= valueDropRate * Time.deltaTime;
+        QTEValue = Mathf.Clamp(QTEValue, 0, valueToHit);
 
+        fillImage.fillAmount = QTEValue / valueToHit;
         //add wincondition below in if statement
         if (QTEValue >= 100)
         {
             Debug.Log("You won");
-            this.gameObject.SetActive(false);
+            onQTEWin?.Invoke();
+            UI.SetActive(false);
+            gameObject.SetActive(false);
         }
-        if (Time.time >= currentTimeToHit)
+        else if (QTEValue == 0)
         {
-            QTEValue -= valueToGoDown;
-            currentTimeToHit = Time.time + timeToGoDown;
+            Debug.Log("you lose");
+            onQTELose?.Invoke();
+            UI.SetActive(false);
+            gameObject.SetActive(false);
         }
+    }
 
-        Debug.Log(QTEValue);
+    private void OnEnable()
+    {
+        QTEValue += startValue;
+        UI.SetActive(true);
+
+        
+        inputHandler.onInteract += AddToQTEValue;
+    }
+
+    private void OnDisable()
+    {
+        inputHandler.onInteract -= AddToQTEValue;
     }
 }

@@ -1,3 +1,4 @@
+using System;
 using System.Collections;
 using TMPro;
 using Unity.Cinemachine;
@@ -9,7 +10,6 @@ public class InputHandler : MonoBehaviour
 {
     public PlayerController characterController;
     public MixingGame mixingGame;
-    public QuickTimeEvent QTE;
     [SerializeField] private CinemachineInputAxisController inputController;
 
     private InputAction moveAction;
@@ -18,7 +18,8 @@ public class InputHandler : MonoBehaviour
     private InputAction leftMouseButton;
     private InputAction interactAction;
 
-    private bool isUsed = false;
+    public event Action onInteract;
+
     private void Start()
     {
         interactAction = InputSystem.actions.FindAction("Interact");
@@ -26,6 +27,8 @@ public class InputHandler : MonoBehaviour
         rightMouseButton = InputSystem.actions.FindAction("RMB");
         mouseAction = InputSystem.actions.FindAction("Look");
         //leftMouseButton = InputSystem.actions.FindAction("LMB");
+
+        interactAction.performed += InteractPressed;
     }
 
     private void Update()
@@ -44,11 +47,6 @@ public class InputHandler : MonoBehaviour
             inputController.enabled = false;
             Cursor.visible = true;
         }
-
-        if (isUsed == true)
-        {
-            QTE.AddToQTEValue();
-        }
     }
 
     private void FixedUpdate()
@@ -58,13 +56,6 @@ public class InputHandler : MonoBehaviour
         {
             ExportMousePosition();
         }
-        if (QTE.gameObject.activeSelf == true)
-        {
-            if (interactAction.IsPressed())
-            {
-                StartCoroutine(QuickTimeEvent());
-            }
-        }
     }
 
     public void ExportMousePosition()
@@ -72,13 +63,9 @@ public class InputHandler : MonoBehaviour
         mixingGame.CheckIfCircle(new Vector2 (Mouse.current.position.ReadValue().x, Mouse.current.position.ReadValue().y));
     }
 
-    private IEnumerator QuickTimeEvent()
+    private void InteractPressed(InputAction.CallbackContext context)
     {
-        isUsed = true;
-        yield return new WaitForEndOfFrame();
-        isUsed = false;
-
-
+        onInteract?.Invoke();
     }
 
 
