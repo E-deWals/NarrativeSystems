@@ -1,4 +1,5 @@
 using System;
+using Unity.Cinemachine;
 using UnityEngine;
 using UnityEngine.Playables;
 using UnityEngine.UI;
@@ -10,7 +11,7 @@ public class QuickTimeEvent : MonoBehaviour
     [SerializeField] private float valueDropRate = 5;
 
     [Tooltip("Amount that gets added to value per click")]
-    [SerializeField] private float valueToGoAdd = 10;
+    [SerializeField] private float valueToAdd = 10;
 
     [Tooltip("Adds value in the beginning so you dont immidiately lose when the game starts")]
     [SerializeField] private float startValue = 10;
@@ -26,6 +27,8 @@ public class QuickTimeEvent : MonoBehaviour
     //[SerializeField] private PlayableDirector winTimeLine;
     //[SerializeField] private PlayableDirector loseTimeLine;
     [SerializeField] private InputHandler inputHandler;
+    [SerializeField] private Animator animator;
+    [SerializeField] private CinemachineCamera camera;
 
 
     private float QTEValue;
@@ -34,7 +37,8 @@ public class QuickTimeEvent : MonoBehaviour
 
     public void AddToQTEValue()
     {
-        QTEValue += valueToGoAdd;
+        QTEValue += valueToAdd;
+        animator.SetTrigger("isPounding");  
     }
 
     private void Update()
@@ -48,7 +52,6 @@ public class QuickTimeEvent : MonoBehaviour
         {
             Debug.Log("You won");
             onQTEWin?.Invoke();
-            //winTimeLine.Play();
             UI.SetActive(false);
             gameObject.SetActive(false);
         }
@@ -56,7 +59,6 @@ public class QuickTimeEvent : MonoBehaviour
         {
             Debug.Log("you lose");
             onQTELose?.Invoke();
-            //loseTimeLine.Play();
             UI.SetActive(false);
             gameObject.SetActive(false);
         }
@@ -66,13 +68,16 @@ public class QuickTimeEvent : MonoBehaviour
     {
         QTEValue += startValue;
         UI.SetActive(true);
+        camera.gameObject.SetActive(true);
 
-        
+        inputHandler.isPlayerMoving = false;
         inputHandler.onInteract += AddToQTEValue;
     }
 
     private void OnDisable()
     {
         inputHandler.onInteract -= AddToQTEValue;
+        camera.gameObject.SetActive(false);
+        QTEValue = 0;
     }
 }

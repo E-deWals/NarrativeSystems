@@ -7,6 +7,7 @@ public class MixingGame : MonoBehaviour
     [SerializeField] private PlayableDirector timeline;
     [SerializeField] private float stopAnimationAfter = 0.25f;
     [SerializeField] private float maxDistance = 10;
+    [SerializeField] private InputHandler inputHandler;
 
 
     Vector2 centerPoint = new Vector2(Screen.width / 2, Screen.height / 2);
@@ -41,5 +42,15 @@ public class MixingGame : MonoBehaviour
         }
         previousMousePosition = currentMousePosition;
         previousPreviousMousePosition = previousMousePosition;
+    }
+
+    private void OnEnable()
+    {
+        inputHandler.isPlayerMoving = false;
+    }
+
+    private void OnDisable()
+    {
+        inputHandler.isPlayerMoving = true;
     }
 }

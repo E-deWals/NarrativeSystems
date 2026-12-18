@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 public class InputHandler : MonoBehaviour
 {
     public PlayerController characterController;
-    public MixingGame mixingGame;
+    [SerializeField] private MixingGame mixingGame;
     [SerializeField] private CinemachineInputAxisController inputController;
 
     private InputAction moveAction;
@@ -16,6 +16,7 @@ public class InputHandler : MonoBehaviour
     private InputAction interactAction;
 
     public event Action onInteract;
+    [HideInInspector] public bool isPlayerMoving = true;
 
     private void Start()
     {
@@ -30,8 +31,10 @@ public class InputHandler : MonoBehaviour
 
     private void Update()
     {
-        Vector2 movementVector = moveAction.ReadValue<Vector2>();
-        characterController.Move(movementVector);
+        if (isPlayerMoving)
+        {
+            HandleMovement();
+        }
 
         bool isclicked = rightMouseButton.IsPressed();
         if (isclicked)
@@ -63,6 +66,12 @@ public class InputHandler : MonoBehaviour
     private void InteractPressed(InputAction.CallbackContext context)
     {
         onInteract?.Invoke();
+    }
+
+    private void HandleMovement()
+    {
+        Vector2 movementVector = moveAction.ReadValue<Vector2>();
+        characterController.Move(movementVector);
     }
 
 
