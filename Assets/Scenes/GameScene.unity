@@ -5992,7 +5992,7 @@ PlayableDirector:
   m_Enabled: 1
   serializedVersion: 3
   m_PlayableAsset: {fileID: 11400000, guid: ec32f541f29750d4d9f36c9f5fa6447e, type: 2}
-  m_InitialState: 1
+  m_InitialState: 0
   m_WrapMode: 2
   m_DirectorUpdateMode: 1
   m_InitialTime: 0
@@ -6000,7 +6000,7 @@ PlayableDirector:
   - key: {fileID: 5417892609869595715, guid: ec32f541f29750d4d9f36c9f5fa6447e, type: 2}
     value: {fileID: 325384358}
   - key: {fileID: -1307464138441933861, guid: ec32f541f29750d4d9f36c9f5fa6447e, type: 2}
-    value: {fileID: 0}
+    value: {fileID: 1634009628}
   m_ExposedReferences:
     m_References: []
 --- !u!4 &270527282 stripped
@@ -23404,7 +23404,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!4 &820161038
 Transform:
   m_ObjectHideFlags: 0
@@ -23433,7 +23433,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Unity.Cinemachine::Unity.Cinemachine.CinemachineCamera
   Priority:
-    Enabled: 0
+    Enabled: 1
     m_Value: 0
   OutputChannel: 1
   StandbyUpdate: 2
@@ -62112,6 +62112,7 @@ MonoBehaviour:
   m_Events:
     m_Signals:
     - {fileID: 11400000, guid: 5380e48e31841d6499598b9df55590d1, type: 2}
+    - {fileID: 11400000, guid: fad4343e1c5ccd24090691cc4562b20d, type: 2}
     m_Events:
     - m_PersistentCalls:
         m_Calls:
@@ -62126,6 +62127,32 @@ MonoBehaviour:
             m_FloatArgument: 0
             m_StringArgument: 
             m_BoolArgument: 1
+          m_CallState: 2
+        - m_Target: {fileID: 820161037}
+          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 1
+          m_CallState: 2
+    - m_PersistentCalls:
+        m_Calls:
+        - m_Target: {fileID: 820161037}
+          m_TargetAssemblyTypeName: UnityEngine.GameObject, UnityEngine
+          m_MethodName: SetActive
+          m_Mode: 6
+          m_Arguments:
+            m_ObjectArgument: {fileID: 0}
+            m_ObjectArgumentAssemblyTypeName: UnityEngine.Object, UnityEngine
+            m_IntArgument: 0
+            m_FloatArgument: 0
+            m_StringArgument: 
+            m_BoolArgument: 0
           m_CallState: 2
 --- !u!1001 &1670838984
 PrefabInstance:

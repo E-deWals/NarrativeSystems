@@ -79,5 +79,6 @@ public class QuickTimeEvent : MonoBehaviour
         inputHandler.onInteract -= AddToQTEValue;
         camera.gameObject.SetActive(false);
         QTEValue = 0;
+        inputHandler.isPlayerMoving = true;
     }
 }
