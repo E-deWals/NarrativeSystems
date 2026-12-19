@@ -28,7 +28,6 @@ public class QuickTimeEvent : MonoBehaviour
     //[SerializeField] private PlayableDirector loseTimeLine;
     [SerializeField] private InputHandler inputHandler;
     [SerializeField] private Animator animator;
-    [SerializeField] private CinemachineCamera camera;
 
 
     private float QTEValue;
@@ -68,7 +67,6 @@ public class QuickTimeEvent : MonoBehaviour
     {
         QTEValue += startValue;
         UI.SetActive(true);
-        camera.gameObject.SetActive(true);
 
         inputHandler.isPlayerMoving = false;
         inputHandler.onInteract += AddToQTEValue;
@@ -77,7 +75,6 @@ public class QuickTimeEvent : MonoBehaviour
     private void OnDisable()
     {
         inputHandler.onInteract -= AddToQTEValue;
-        camera.gameObject.SetActive(false);
         QTEValue = 0;
         inputHandler.isPlayerMoving = true;
     }
